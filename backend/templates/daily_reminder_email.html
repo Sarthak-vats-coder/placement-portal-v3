@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>Interview Reminder</h2>
+    <p>Dear <strong>{{ student_name }}</strong>,</p>
+    <p>
+        This is a reminder that your interview with
+        <strong>{{ company_name }}</strong> is scheduled for tomorrow.
+    </p>
+
+    <table>
+        <tr>
+            <td><strong>Date:</strong></td>
+            <td>{{ interview_date }}</td>
+        </tr>
+        <tr>
+            <td><strong>Time:</strong></td>
+            <td>{{ interview_time }}</td>
+        </tr>
+    </table>
+
+    <p>
+        <strong>Meeting Link:</strong><br>
+        <a href="{{ meeting_link }}">{{ meeting_link }}</a>
+    </p>
+    <p>We wish you the very best for your interview! </p>
+    <p>
+        Regards,<br>
+        Placement Portal Team
+    </p>
+</body>
+</html>

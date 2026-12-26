@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+</head>
+<body style="font-family: Arial, sans-serif;">
+    <h2>Your CSV Export is Ready</h2>
+    <p>Hello <strong>{{ user_name }}</strong>,</p>
+    <p>Your requested CSV export has been generated successfully.</p>
+    <p> Click the button below to download it.</p>
+    <p style="margin:30px 0;">
+        <a href="{{ download_url }}"
+           style="
+                background:#0d6efd;
+                color:white;
+                text-decoration:none;
+                padding:12px 22px;
+                border-radius:5px;">
+            Download CSV
+        </a>
+    </p>
+    <p>If the button doesn't work, copy and paste this URL into your browser:</p>
+    <p>{{ download_url }}</p>
+    <hr>
+    <p>Placement Portal Team</p>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.env
+**/.venv/
+**/node_modules/
+**/dist/
+**/.npm-cache/
+**/*.log
+**/instance/
+**/uploads/
+**/__pycache__/
+**/.hallmark/before/
+**/.hallmark/after/
+**/celerybeat*
+**/.env
+**/.env.*
+!**/.env.example
+**/.hallmark/render-deps/
+**/.hallmark/shots/
+**/.hallmark/before.json
+**/.hallmark/before.txt
+**/.hallmark/compare.html
+**/*.sqlite3
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.pyc
+App dev Project_report.pdf

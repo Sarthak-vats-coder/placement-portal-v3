@@ -1,0 +1,96 @@
+name: placement-portal-v3
+x-backend: &backend
+  build: ./backend
+  restart: unless-stopped
+  environment: &environment
+    PRODUCTION: "1"
+    SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+    JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+    DATABASE_URL: postgresql://portal:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/portal
+    REDIS_URL: redis://redis:6379/0
+    BASE_URL: ${PUBLIC_URL:-http://127.0.0.1:8088}/api
+    CORS_ORIGINS: ${PUBLIC_URL:-http://127.0.0.1:8088}
+    DEMO_ENABLED: "1"
+    DEMO_ONLY: ${DEMO_ONLY:-1}
+    DEMO_SESSION_MINUTES: ${DEMO_SESSION_MINUTES:-120}
+    DEMO_MAX_SESSIONS: ${DEMO_MAX_SESSIONS:-150}
+    DEMO_MAX_MUTATIONS: ${DEMO_MAX_MUTATIONS:-250}
+    DEMO_MAX_BODY_MB: ${DEMO_MAX_BODY_MB:-32}
+    DEMO_STORAGE_FOLDER: /app/instance/demo
+    UPLOAD_FOLDER: /app/uploads
+    EXPORT_FOLDER: /app/instance/exports
+    SMTP_HOST: ${SMTP_HOST:-mailpit}
+    SMTP_PORT: ${SMTP_PORT:-1025}
+    FROM_EMAIL: ${FROM_EMAIL:-noreply@example.invalid}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  volumes:
+    - portal-instance:/app/instance
+    - portal-uploads:/app/uploads
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+services:
+  api:
+    <<: *backend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORTAL_PORT:-8088}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: portal
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - portal-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  worker:
+    <<: *backend
+    profiles: ["background"]
+    command: ["celery", "-A", "celery_app.celery", "worker", "--loglevel=info", "--concurrency=2"]
+    depends_on:
+      api:
+        condition: service_healthy
+  beat:
+    <<: *backend
+    profiles: ["background"]
+    command: ["celery", "-A", "celery_app.celery", "beat", "--loglevel=info", "--schedule=/app/instance/celerybeat"]
+    depends_on:
+      api:
+        condition: service_healthy
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: ["background"]
+    ports:
+      - "127.0.0.1:8026:8025"
+volumes:
+  portal-db:
+  portal-instance:
+  portal-uploads:
+

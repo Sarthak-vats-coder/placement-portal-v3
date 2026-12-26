@@ -1,0 +1,12 @@
+# Cache / DB
+celerybeat-schedule*
+# Generated files
+static/exports/
+
+# Uploads
+uploads/
+
+# Python
+__pycache__/
+venv/
+instance/*

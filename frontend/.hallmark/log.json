@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "app screen",
+  "theme": "coral",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "role selector",
+  "nav": "responsive workspace shell",
+  "footer": "account actions where enabled",
+  "imagery": "live product records, no stock imagery",
+  "photos": [],
+  "entry": "role selector",
+  "fingerprint": "placement-portal-v3-coral",
+  "sections": [
+   "Demo entry",
+   "Admin overview",
+   "Student overview",
+   "Recruiter overview",
+   "Role workflows"
+  ],
+  "signature": "recruitment workflow and real pipeline",
+  "waived": [
+   "39b role card height"
+  ],
+  "prompt": "Placement Portal recruiter-facing portfolio demo and campus hiring dashboard",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "date": "2026-12-26"
+ }
+]
