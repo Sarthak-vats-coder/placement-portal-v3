@@ -16,7 +16,7 @@ COPY backend/requirement.txt ./
 RUN pip install --no-cache-dir -r requirement.txt gunicorn==27.0.1
 COPY backend/ ./
 COPY --from=frontend-build /build/dist /app/frontend-dist
-RUN groupadd --gid 10001 portal && useradd --uid 10001 --gid portal --no-create-home portal \
+RUN groupadd --gid 10001 portal && useradd --uid 10001 --gid portal --create-home portal \
     && mkdir -p instance uploads && chown -R portal:portal /app
 USER portal
 EXPOSE 10000
