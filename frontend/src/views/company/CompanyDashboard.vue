@@ -17,16 +17,23 @@
     </div>
 
     <template v-else>
-      <div class="metrics-grid">
-        <RouterLink v-for="metric in metrics" :key="metric.label" :to="metric.link" class="metric-card">
-          <span class="metric-label">{{ metric.label }}</span>
-          <strong class="metric-value">{{ metric.value }}</strong>
-          <span class="metric-meta">{{ metric.detail }}</span>
-        </RouterLink>
-      </div>
+      <div class="recruitment-ledger">
+        <section class="ledger-reading" aria-label="Recruitment metrics">
+          <RouterLink :to="metrics[1].link" class="reading-link">
+            <span class="metric-label">{{ metrics[1].label }}</span>
+            <strong class="reading-total">{{ metrics[1].value }}</strong>
+            <span class="metric-meta">{{ metrics[1].detail }}</span>
+          </RouterLink>
+          <div class="ledger-metrics">
+            <RouterLink v-for="metric in [metrics[0], metrics[2], metrics[3]]" :key="metric.label" :to="metric.link" class="ledger-metric">
+              <strong class="ledger-metric-value">{{ metric.value }}</strong>
+              <span class="ledger-metric-copy"><span class="metric-label">{{ metric.label }}</span><small class="metric-meta">{{ metric.detail }}</small></span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </RouterLink>
+          </div>
+        </section>
 
-      <div class="dashboard-grid">
-        <section class="dashboard-panel">
+        <section class="ledger-pipeline" aria-label="Hiring pipeline">
           <header class="section-heading">
             <div>
               <h2>Your hiring pipeline</h2>
@@ -34,37 +41,38 @@
             </div>
             <RouterLink to="/company/history">All candidates</RouterLink>
           </header>
-          <ol class="pipeline">
-            <li v-for="stage in pipeline" :key="stage.key" class="pipeline-stage">
-              <div class="pipeline-stage-label">
-                <span>{{ stage.label }}</span>
-                <strong>{{ stage.count }}</strong>
+          <ol class="pipeline ledger-stages">
+            <li v-for="stage in pipeline" :key="stage.key" class="ledger-stage">
+              <span class="ledger-stage-name">{{ stage.label }}</span>
+              <div class="ledger-track" aria-hidden="true">
+                <div class="ledger-bar" :class="`ledger-${stage.key.toLowerCase()}`" :style="{ inlineSize: stage.share + '%' }"></div>
               </div>
-              <div class="pipeline-track" aria-hidden="true">
-                <div class="pipeline-bar" :style="{ width: stage.share + '%' }"></div>
-              </div>
+              <strong class="ledger-stage-count">{{ stage.count }}</strong>
             </li>
           </ol>
         </section>
-
-        <section class="dashboard-panel">
-          <header class="section-heading">
-            <div>
-              <h2>Shortlist</h2>
-              <p>Candidates awaiting the next step</p>
-            </div>
-          </header>
-          <ul class="review-list" v-if="shortlistedApplications.length">
-            <li v-for="candidate in shortlistedApplications" :key="candidate.id" class="review-item">
-              <RouterLink :to="`/company/application/${candidate.id}`">
-                <span><strong>{{ candidate.student_name }}</strong><small>{{ candidate.job_title }}</small></span>
-                <span class="status-badge status-shortlisted">Shortlisted</span>
-              </RouterLink>
-            </li>
-          </ul>
-          <div v-else class="view-state">No shortlisted candidates.</div>
-        </section>
       </div>
+
+      <section class="shortlist-ledger dashboard-section">
+        <header class="section-heading">
+          <div>
+            <h2>Shortlist</h2>
+            <p>Candidates awaiting the next step</p>
+          </div>
+          <RouterLink to="/company/history">All candidates</RouterLink>
+        </header>
+        <ul class="review-list" v-if="shortlistedApplications.length">
+          <li v-for="candidate in shortlistedApplications" :key="candidate.id" class="review-item">
+            <RouterLink :to="`/company/application/${candidate.id}`">
+              <span class="candidate-initial" aria-hidden="true">{{ candidate.student_name?.charAt(0) }}</span>
+              <span class="candidate-copy"><strong>{{ candidate.student_name }}</strong><small>{{ candidate.job_title }}</small></span>
+              <span class="status-badge status-shortlisted">Shortlisted</span>
+              <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </RouterLink>
+          </li>
+        </ul>
+        <div v-else class="view-state">No shortlisted candidates.</div>
+      </section>
 
       <section class="dashboard-section" id="jobs">
         <header class="section-heading">
@@ -166,3 +174,58 @@ async function load() {
 
 onMounted(load)
 </script>
+
+<style scoped>
+.recruitment-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  margin-bottom: var(--space-lg);
+  min-width: 0;
+}
+.ledger-reading { padding: var(--space-lg); border-right: var(--rule-hair) solid var(--color-rule); }
+.reading-link { display: grid; gap: var(--space-xs); color: var(--color-ink); text-decoration: none; border-bottom: var(--rule-hair) solid var(--color-rule); padding-bottom: var(--space-lg); }
+.reading-link:hover { color: var(--color-accent); }
+.reading-total { font-family: var(--font-outlier); color: var(--color-cool); font-weight: 400; font-size: clamp(3.25rem, 6vw, 5rem); line-height: .96; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.ledger-metrics { display: grid; }
+.ledger-metric { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-md) 0; text-decoration: none; color: var(--color-ink); }
+.ledger-metric:last-child { border-bottom: 0; padding-bottom: 0; }
+.ledger-metric:hover { color: var(--color-accent); }
+.ledger-metric-value { min-width: 2ch; font-family: var(--font-outlier); font-size: 1.4rem; font-weight: 400; color: var(--color-cool); font-variant-numeric: tabular-nums; }
+.ledger-metric-copy { display: grid; gap: var(--space-2xs); }
+.ledger-metric-copy .metric-label { color: var(--color-ink); }
+.ledger-metric i { color: var(--color-muted); }
+.ledger-pipeline { padding: var(--space-lg); min-width: 0; }
+.ledger-stages { list-style: none; padding: 0; margin: 0; }
+.ledger-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 3ch; gap: var(--space-md); align-items: center; border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-md) 0; }
+.ledger-stage:last-child { border-bottom: 0; }
+.ledger-stage-name { font-size: var(--text-sm); color: var(--color-ink-2); }
+.ledger-track { height: 8px; background: var(--color-paper-3); border-radius: var(--radius-pill); overflow: clip; }
+.ledger-bar { min-height: 8px; background: var(--color-cool); border-radius: var(--radius-pill); }
+.ledger-bar.ledger-rejected { background: var(--color-bad); }
+.ledger-stage-count { font-variant-numeric: tabular-nums; font-family: var(--font-outlier); font-size: var(--text-sm); text-align: right; color: var(--color-cool); font-weight: 400; }
+.shortlist-ledger { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
+.shortlist-ledger .review-list { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.shortlist-ledger .review-item { padding: 0; }
+.shortlist-ledger .review-item > a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--space-md); padding: var(--space-md) var(--space-lg); }
+.shortlist-ledger .review-item > a:hover { background: var(--color-paper-3); }
+.candidate-initial { display: grid; place-items: center; width: 36px; height: 36px; font-weight: 500; color: var(--color-accent); background: var(--color-accent-soft); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); }
+.candidate-copy { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width: 900px) {
+  .recruitment-ledger { grid-template-columns: minmax(0, 1fr); }
+  .ledger-reading { border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .ledger-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ledger-metric { grid-template-columns: minmax(0, 1fr); padding: var(--space-md) var(--space-sm) 0; border: 0; border-right: var(--rule-hair) solid var(--color-rule); }
+  .ledger-metric:last-child { border: 0; }
+  .ledger-metric:first-child { padding-left: 0; }
+  .ledger-metric i { display: none; }
+}
+@media(max-width: 480px) {
+  .ledger-reading, .ledger-pipeline { padding: var(--space-md); }
+  .ledger-stage { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr) 2ch; gap: var(--space-xs); }
+  .shortlist-ledger .review-item > a { grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-xs); padding: var(--space-sm); }
+  .shortlist-ledger .review-item i { display: none; }
+}
+</style>

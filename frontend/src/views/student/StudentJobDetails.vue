@@ -16,7 +16,7 @@
       <button class="btn btn-outline-primary" @click="load">Try again</button>
     </div>
 
-    <div v-else class="dashboard-grid">
+    <div v-else class="dashboard-grid student-detail-grid">
       <DetailsCard title="About the opportunity" :fields="fields">
         <template #status>
           <span v-if="job.status" class="status-badge" :class="`status-${job.status.toLowerCase()}`">{{ formatStatus(job.status) }}</span>
@@ -28,7 +28,7 @@
         </template>
       </DetailsCard>
 
-      <section class="dashboard-panel">
+      <section class="dashboard-panel apply-panel">
         <header class="section-heading">
           <div>
             <h2>Apply for this role</h2>
@@ -40,7 +40,7 @@
           <RouterLink class="btn btn-outline-primary" to="/student/history">Track application</RouterLink>
         </template>
         <template v-else>
-          <button class="btn btn-primary w-100" :disabled="applying" @click="applyForJob">{{ applying ? 'Submitting.' : 'Submit application' }}</button>
+          <button class="btn btn-primary w-100 text-nowrap" :disabled="applying" @click="applyForJob">{{ applying ? 'Submitting.' : 'Submit application' }}</button>
           <p class="mt-3"><RouterLink to="/student/profile">Check your profile and resume</RouterLink></p>
         </template>
       </section>
@@ -135,3 +135,10 @@ watch(() => route.params.id, id => {
   load()
 })
 </script>
+
+<style scoped>
+.student-detail-grid { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
+.apply-panel { border-top:2px solid var(--color-accent); }
+.apply-panel .section-heading { margin-bottom:var(--space-lg); }
+@media(max-width:1000px) { .student-detail-grid { grid-template-columns:1fr; } }
+</style>

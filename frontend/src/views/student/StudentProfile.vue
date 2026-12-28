@@ -14,7 +14,7 @@
       <p>{{ loadError }}</p>
       <button class="btn btn-outline-primary" @click="load">Try again</button>
     </div>
-    <div v-else class="dashboard-grid">
+    <div v-else class="dashboard-grid student-profile-grid">
       <DetailsCard v-if="!editMode" title="Profile information" :fields="fields" :actions="actions" />
       <div v-else>
         <BaseForm
@@ -29,7 +29,7 @@
         />
         <button class="btn btn-outline-primary mt-3" :disabled="saving" @click="editMode = false">Cancel</button>
       </div>
-      <section class="dashboard-panel">
+      <section class="dashboard-panel resume-panel">
         <header class="section-heading">
           <div>
             <h2>Your resume</h2>
@@ -37,10 +37,10 @@
           </div>
         </header>
 
-        <button v-if="student.resume" class="btn btn-outline-primary mb-3" @click="viewResume">View current resume</button>
+        <button v-if="student.resume" class="btn btn-outline-primary mb-3 resume-document" @click="viewResume"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> View current resume</button>
         <label for="profile-resume">Upload a PDF, DOC or DOCX file</label>
         <input id="profile-resume" type="file" class="form-control mt-2" accept=".pdf,.doc,.docx" @change="handleResumeSelect">
-        <button class="btn btn-primary w-100 mt-3" :disabled="!resumeFile || uploading" @click="uploadResume">
+        <button class="btn btn-primary w-100 mt-3 text-nowrap" :disabled="!resumeFile || uploading" @click="uploadResume">
           {{ uploading ? 'Uploading.' : 'Upload resume' }}
         </button>
       </section>
@@ -163,3 +163,13 @@ async function updateProfile() {
 
 onMounted(load)
 </script>
+
+<style scoped>
+.student-profile-grid { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); }
+.resume-panel { border-top:2px solid var(--color-accent); }
+.resume-panel .section-heading { align-items:flex-start; }
+.resume-document { display:flex; gap:var(--space-xs); align-items:center; text-align:left; white-space:normal; }
+.resume-document i { color:var(--color-cool); }
+.resume-panel label { color:var(--color-ink-2); font-size:var(--text-sm); }
+@media(max-width:1000px) { .student-profile-grid { grid-template-columns:1fr; } }
+</style>

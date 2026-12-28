@@ -1,5 +1,5 @@
 <template>
-    <div class="dashboard-page">
+    <div class="dashboard-page admin-detail">
 
     <header class="dashboard-heading">
           <div><h1>Placement details</h1></div>
@@ -12,7 +12,7 @@
           <p>{{ loadError }}</p>
           <button class="btn btn-outline-primary" @click="load">Try again</button>
         </div>
-        <div v-else>
+        <div v-else class="admin-record-stack">
       <DetailsCard title="Placement Details" :fields="fields" :actions="actions">
         <template #resume>
           <span v-if="placement.resume!== null">
@@ -38,6 +38,7 @@
 </template>
 
 <script setup>
+import "./admin-records.css"
 
   import {useRoute, useRouter} from "vue-router";
   import { ref, onMounted, computed } from 'vue';

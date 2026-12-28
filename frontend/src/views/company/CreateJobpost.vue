@@ -8,6 +8,7 @@
       <RouterLink class="btn btn-outline-primary" to="/company/dashboard">Back to recruitment</RouterLink>
     </header>
     <BaseForm
+      class="job-create-form"
       title="Job information"
       subtitle="Complete the role and eligibility details."
       :fields="fields"
@@ -62,3 +63,11 @@ async function createJobPost() {
   }
 }
 </script>
+
+<style scoped>
+.job-create-form { max-width: 960px; }
+.job-create-form :deep(form) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); }
+.job-create-form :deep(.form-field) { margin-bottom: 0; }
+.job-create-form :deep(.form-field:has(textarea)), .job-create-form :deep(form > .alert), .job-create-form :deep(form > button), .job-create-form :deep(.form-footer) { grid-column: 1/-1; }
+@media(max-width: 680px) { .job-create-form :deep(form) { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="dashboard-page">
+        <div class="dashboard-page admin-detail">
             <header class="dashboard-heading">
           <div><h1>Job post details</h1></div>
           <RouterLink class="btn btn-outline-primary" to="/admin/jobs">Back to jobs</RouterLink>
@@ -12,7 +12,7 @@
           <p>{{ loadError }}</p>
           <button class="btn btn-outline-primary" @click="fetchJobPostDetails">Try again</button>
         </div>
-        <div v-else>
+        <div v-else class="admin-record-stack">
                 <DetailsCard title="Job Post Details" :fields="fields" :actions="actions"/>
                 <div class="dashboard-section">
 
@@ -38,6 +38,7 @@
 </template>
 
 <script setup>
+import "./admin-records.css"
 
     import {useRoute,useRouter} from "vue-router";
     import { ref, onMounted, computed } from 'vue';

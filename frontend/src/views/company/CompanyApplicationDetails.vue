@@ -16,7 +16,7 @@
       <button class="btn btn-outline-primary" @click="load">Try again</button>
     </div>
 
-    <div v-else class="dashboard-grid">
+    <div v-else class="candidate-workspace">
       <DetailsCard title="Application details" :fields="fields">
         <template #status>
           <span class="status-badge" :class="`status-${application.status?.toLowerCase()}`">{{ formatStatus(application.status) }}</span>
@@ -35,23 +35,23 @@
         </template>
       </DetailsCard>
 
-      <section class="dashboard-panel">
+      <section class="candidate-stage-panel dashboard-panel">
         <header class="section-heading">
           <div>
             <h2>Recruitment stage</h2>
             <p>Current status {{ formatStatus(application.status) }}</p>
           </div>
         </header>
-        <ol class="pipeline">
-          <li v-for="stage in stageLabels" :key="stage.key" class="pipeline-stage">
-            <div class="pipeline-stage-label">
-              <span>{{ stage.label }}</span>
+        <ol class="candidate-trail">
+          <li v-for="stage in stageLabels" :key="stage.key" class="candidate-trail-step" :class="{ 'is-current': stage.key === application.status }">
+            <div class="candidate-trail-label">
+              <span class="candidate-stage-name">{{ stage.label }}</span>
               <span v-if="stage.key === application.status" class="status-badge status-active">Current</span>
             </div>
           </li>
         </ol>
         <p v-if="application.status === 'REJECTED'" class="status-badge status-rejected">Application closed</p>
-        <div v-if="actions.length" class="detail-actions">
+        <div v-if="actions.length" class="candidate-actions">
           <button v-for="action in actions" :key="action.key" class="btn" :class="action.key === 'REJECTED' ? 'btn-outline-danger' : 'btn-primary'" :disabled="saving" @click="openStatusForm(action.key)">
             {{ action.label }}
           </button>
@@ -59,7 +59,7 @@
         <p v-else class="mt-3">No further recruitment actions.</p>
       </section>
 
-      <section v-if="pendingStatus" class="dashboard-section" ref="formSection" tabindex="-1">
+      <section v-if="pendingStatus" class="candidate-update dashboard-section" ref="formSection" tabindex="-1">
         <BaseForm
           :title="formTitle"
           :fields="formFields"
@@ -260,5 +260,17 @@ watch(() => route.params.id, id => {
 })
 </script>
 <style scoped>
-h1 { overflow-wrap: break-word; min-width: 0; }
+h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.candidate-workspace { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: var(--space-lg); }
+.candidate-stage-panel { align-self: start; }
+.candidate-trail { list-style: none; margin: 0; padding: 0; border-left: var(--rule-hair) solid var(--color-rule-2); }
+.candidate-trail-step { padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); }
+.candidate-trail-step:last-child { border-bottom: 0; }
+.candidate-trail-step.is-current { background: var(--color-accent-soft); color: var(--color-ink); border-left: 2px solid var(--color-accent); }
+.candidate-trail-label { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.candidate-stage-name { font-size: var(--text-sm); }
+.candidate-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); margin-top: var(--space-lg); }
+.candidate-update { grid-column: 1/-1; }
+@media(max-width: 900px) { .candidate-workspace { grid-template-columns: minmax(0, 1fr); } .candidate-stage-panel { grid-row: 1; } }
+
 </style>

@@ -5,7 +5,7 @@
         <h1>My applications</h1>
         <p class="dashboard-intro">Track your submitted applications and recruitment progress.</p>
       </div>
-      <button class="btn btn-outline-primary" :disabled="exporting || loading || !!loadError || !applications.length" @click="exportCSV">
+      <button class="btn btn-outline-primary text-nowrap" :disabled="exporting || loading || !!loadError || !applications.length" @click="exportCSV">
         <i class="bi bi-file-earmark-arrow-down me-2" aria-hidden="true"></i>
         {{ exporting ? 'Preparing export.' : 'Export CSV' }}
       </button>
@@ -21,7 +21,7 @@
     </div>
 
     <template v-else>
-      <div class="filter-bar">
+      <div class="filter-bar history-filters">
         <label>
           <span>Filter by status</span>
           <select v-model="statusFilter" class="form-select">
@@ -135,3 +135,9 @@ async function exportCSV() {
 
 onMounted(load)
 </script>
+
+<style scoped>
+.history-filters { padding:var(--space-md) var(--space-lg); border-block:1px solid var(--color-rule); display:flex; justify-content:space-between; align-items:flex-end; }
+.history-filters label { min-width:min(100%,15rem); }
+.history-filters p { color:var(--color-cool); font-family:var(--font-outlier); font-variant-numeric:tabular-nums; margin-bottom:var(--space-xs); font-size:var(--text-sm); }
+</style>

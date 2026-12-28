@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-page">
+  <div class="dashboard-page admin-records">
     <header class="dashboard-heading">
       <div>
         <h1>Students</h1>
@@ -13,7 +13,7 @@
       <p>{{ loadError }}</p>
       <button class="btn btn-outline-primary" @click="load">Try again</button>
     </div>
-    <DataTable v-else title="Students" :columns="columns" :rows="students">
+    <DataTable v-else class="admin-register" title="Students" :columns="columns" :rows="students">
       <template #is_blacklisted="{ row }">
           <span class="badge" :class="row.is_blacklisted ? 'bg-danger' : 'bg-success'">
             {{ row.is_blacklisted ? 'Blacklisted' : 'Active' }}
@@ -27,6 +27,7 @@
 </template>
 
 <script setup>
+import "./admin-records.css"
 import { onMounted, ref } from 'vue'
 import api from '../../services/api'
 import DataTable from '../../components/DataTable.vue'

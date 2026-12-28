@@ -1,14 +1,14 @@
 <template>
   <div class="portal-shell">
     <header class="portal-header">
-      <RouterLink to="/" class="brand"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Placement Portal</span></RouterLink>
+      <RouterLink to="/" class="brand"><span class="brand-mark"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><span>Placement Portal</span></RouterLink>
       <nav class="header-actions" aria-label="Session actions">
         <span v-if="isDemo" class="demo-label">Demo workspace</span>
         <select v-if="isDemo" aria-label="Switch demo role" class="form-select role-switch" :value="role" :disabled="busy" @change="switchRole($event.target.value)">
           <option value="ADMIN">Administrator</option><option value="STUDENT">Student</option><option value="COMPANY">Recruiter</option>
         </select>
         <button v-if="isDemo" type="button" class="btn btn-outline-secondary btn-sm" :disabled="busy" @click="reset">Reset demo</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm" @click="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {{ isDemo ? 'Exit demo' : 'Sign out' }}</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm text-nowrap" @click="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {{ isDemo ? 'Exit demo' : 'Sign out' }}</button>
       </nav>
     </header>
     <div v-if="error" role="alert" class="alert alert-danger shell-alert">{{ error }}</div>
@@ -51,4 +51,3 @@ async function changeSession(action) {
 function switchRole(nextRole) { changeSession(() => enterDemo(nextRole)) }
 function reset() { if (window.confirm('Reset this demo workspace to its sample data?')) changeSession(() => resetDemo(role.value)) }
 </script>
-

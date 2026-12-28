@@ -9,10 +9,10 @@
         <input v-else :id="`field-${field.key}`" v-model="model[field.key]" :type="field.type || 'text'" :placeholder="field.placeholder" :autocomplete="field.autocomplete" :required="field.required" :min="field.min" :max="field.max" :step="field.step" class="form-control">
       </div>
       <p v-if="error" class="alert alert-danger" role="alert">{{ error }}</p>
-      <button class="btn btn-primary w-100" type="submit" :disabled="busy">{{ busy ? 'Please wait…' : buttonText }}</button>
+      <button class="btn btn-primary w-100 text-nowrap" type="submit" :disabled="busy">{{ busy ? 'Please wait…' : buttonText }}</button>
       <div v-if="loginLink || registerLinks" class="form-footer">
         <p v-if="loginLink">{{ loginLink.text }} <RouterLink :to="loginLink.to">{{ loginLink.label }}</RouterLink></p>
-        <p v-if="registerLinks">{{ registerLinks.text }} <RouterLink :to="registerLinks.studentTo">Student</RouterLink> · <RouterLink :to="registerLinks.companyTo">Company</RouterLink></p>
+        <p v-if="registerLinks">{{ registerLinks.text }} <RouterLink :to="registerLinks.studentTo">Student</RouterLink> and <RouterLink :to="registerLinks.companyTo">Company</RouterLink></p>
       </div>
     </form>
   </section>

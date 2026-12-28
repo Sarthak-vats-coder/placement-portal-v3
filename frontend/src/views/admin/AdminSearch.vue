@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-page">
+  <div class="dashboard-page admin-search">
     <header class="dashboard-heading">
       <div>
         <h1>Search portal</h1>
@@ -7,7 +7,7 @@
       </div>
       <RouterLink class="btn btn-outline-primary" to="/admin/dashboard">Back to overview</RouterLink>
     </header>
-    <form class="filter-bar" @submit.prevent="search">
+    <form class="filter-bar admin-search-band" @submit.prevent="search">
       <label>
         <span>Name or email</span>
         <input v-model.trim="query" type="search" class="form-control" placeholder="Name or email address" required>
@@ -47,6 +47,7 @@
 </template>
 
 <script setup>
+import "./admin-records.css"
 import { ref } from 'vue'
 import api from '../../services/api'
 import DataTable from '../../components/DataTable.vue'

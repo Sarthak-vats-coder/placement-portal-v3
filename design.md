@@ -1,15 +1,19 @@
 # Placement Portal design system
 
-Hallmark v2.0.0, Coral, modern-minimal app screen. The interface is a campus recruitment workspace designed for portfolio visitors and regular account holders. Its signature is the recruitment lifecycle, represented by the role selector and real application counts in hiring pipelines.
+Hallmark v2.0.0 uses Console, graphite colourway, across the role selector and all role workspaces. The recruitment lifecycle and working records are the signature. The audience is portfolio visitors and campus recruitment users.
 
-## Tokens
+## Tokens and typography
 
-The single source is `frontend/tokens.css`; `frontend/portal.css` applies the tokens to Bootstrap and the workspace components. Use warm paper, cotton record surfaces, ink text, thin neutral rules and coral for focus and meaningful actions. Keep colour, spacing and font values in the token layer. Use tabular numerals for metrics. Use the semantic status tokens for application and approval outcomes.
+`frontend/tokens.css` defines the graphite surfaces, pale ink, hairline rules and semantic colours. Amber identifies user actions and current selections; blue identifies measured records and counts. Green and red communicate outcomes. Host Grotesk serves headings, controls and text. Atkinson Hyperlegible Mono is reserved for measurements. Both fonts are self-hosted. The shared stylesheet is `frontend/portal.css`.
 
-## Layout
+## Composition
 
-Use the responsive `PortalShell` and shared `DataTable`, `DetailsCard`, and `BaseForm`. Desktop navigation is a side rail with a compact top bar. Small screens use a scrollable horizontal navigation row. Every dashboard begins with its page heading and real API-derived figures, then task-oriented queues or timelines. Keep figures, tables and controls visually calm, with no heavy shadows or invented claims. Demo records are explicitly sample data.
+The entry screen leads with a role-selection ledger and a connected four-stage workflow. The administrator workspace leads with an approval queue and measured pipeline. The student workspace combines an application ledger with interviews and progress. The recruiter workspace gives the total candidate count visual priority, alongside hiring stages and the shortlist. All use real API-derived records and clearly identify the sample workspace.
+
+## Components
+
+The responsive `PortalShell` and `Sidebar` provide compact navigation on desktop and an accessible disclosure on mobile. Tables, forms and details share hairline panels, restrained controls, concise headers and consistent data hierarchy. Rows that sit together share one surface and separators. Avoid ornamental shadows, invented figures and unrelated accents.
 
 ## States
 
-Forms need visible labels, focus, pending and error feedback. Dashboard and list routes show loading, empty and error states and a retry option where relevant. Buttons are subdued ink or neutral stock with a consistent radius. Respect reduced-motion and keyboard navigation. The three role selection cards intentionally have a taller touch target to display role descriptions.
+Maintain visible focus, clear form labels, pending, error and empty feedback, and a reduced-motion fallback. Role selection rows are taller than ordinary controls to preserve their distinct descriptions and touch targets.

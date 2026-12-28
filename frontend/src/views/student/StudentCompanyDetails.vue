@@ -12,9 +12,9 @@
           <p>{{ loadError }}</p>
           <button class="btn btn-outline-primary" @click="load">Try again</button>
         </div>
-        <div v-else>
+        <div v-else class="company-record">
       <DetailsCard title="Company Details" :fields="fields" />
-      <div class="dashboard-section">
+      <div class="dashboard-section company-opportunities">
        
         <div v-if="jobPosts.length">
             <DataTable title="Job Posts" :columns="columns" :rows="jobPosts">
@@ -87,3 +87,9 @@ onMounted(load);
 
 
 </script>
+<style scoped>
+.company-record { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:var(--space-lg); align-items:start; }
+.company-opportunities { min-width:0; }
+.company-opportunities .text-muted { border:1px solid var(--color-rule); padding:var(--space-lg); border-radius:var(--radius-card); }
+@media(max-width:1150px) { .company-record { grid-template-columns:1fr; } }
+</style>

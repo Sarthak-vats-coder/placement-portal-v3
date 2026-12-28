@@ -1,29 +1,49 @@
 <template>
   <div class="entry-page">
-    <header class="entry-header"><div class="brand"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Placement Portal</span></div><span class="entry-label">Interactive portfolio project</span></header>
+    <header class="entry-header">
+      <div class="brand"><span class="brand-mark"><i class="bi bi-diagram-3" aria-hidden="true"></i></span><span>Placement Portal</span></div>
+      <span class="entry-label">Interactive portfolio project</span>
+    </header>
     <main class="entry-content">
-      <section class="entry-intro">
-        <h1>From application to placement.</h1>
-        <p>Explore the campus recruitment process from three perspectives.</p>
-        <div v-if="demoEnabled" class="role-options" aria-label="Choose a demo role">
-          <button v-for="item in roles" :key="item.role" class="role-option" type="button" :disabled="busy" @click="demo(item.role)">
-            <span class="role-icon"><i :class="item.icon" aria-hidden="true"></i></span><span class="role-copy"><strong>{{ item.name }}</strong><span>{{ item.description }}</span></span><i class="bi bi-chevron-right" aria-hidden="true"></i>
-          </button>
-        </div>
-        <p v-if="error" role="alert" class="entry-error">{{ error }}</p>
-        <p v-if="busy" class="entry-note" role="status">Preparing your workspace…</p>
-        <p v-else-if="demoEnabled" class="entry-note">Sample data. Your own temporary workspace.</p>
-      </section>
+      <div class="entry-stage">
+        <section class="entry-intro">
+          <h1>From application<br>to placement.</h1>
+          <p>Explore the campus recruitment process from three perspectives.</p>
+          <p v-if="busy" class="entry-note" role="status">Preparing your workspace…</p>
+          <p v-else-if="demoEnabled" class="entry-note"><i class="bi bi-shield-check" aria-hidden="true"></i> Sample data. Your own temporary workspace.</p>
+          <p v-if="error" role="alert" class="entry-error">{{ error }}</p>
+        </section>
+        <section v-if="demoEnabled" class="role-selector" aria-label="Choose a demo role">
+          <header class="selector-heading"><h2>Choose a demo role</h2><i class="bi bi-person-badge" aria-hidden="true"></i></header>
+          <div class="role-options">
+            <button v-for="item in roles" :key="item.role" class="role-option" type="button" :disabled="busy" @click="demo(item.role)">
+              <span class="role-icon"><i :class="item.icon" aria-hidden="true"></i></span>
+              <span class="role-copy"><strong>{{ item.name }}</strong><span>{{ item.description }}</span></span>
+              <span class="role-launch"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+            </button>
+          </div>
+        </section>
+      </div>
       <section class="entry-workflow" aria-label="Recruitment workflow">
-        <div class="workflow-header"><span>Recruitment workflow</span><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
-        <div v-for="(step,index) in steps" :key="step.title" class="workflow-step"><span class="workflow-index">{{ String(index + 1).padStart(2,'0') }}</span><div><h2>{{ step.title }}</h2><p>{{ step.detail }}</p></div><i :class="step.icon" aria-hidden="true"></i></div>
-        <div class="workflow-footer"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>A complete recruitment lifecycle</span></div>
+        <header class="workflow-header"><h2>Recruitment workflow</h2><span><i class="bi bi-check2-circle" aria-hidden="true"></i> A complete recruitment lifecycle</span></header>
+        <ol class="workflow-grid">
+          <li v-for="(step,index) in steps" :key="step.title" class="workflow-step">
+            <div class="workflow-index"><span>{{ String(index + 1).padStart(2,'0') }}</span><i :class="step.icon" aria-hidden="true"></i></div>
+            <div class="workflow-copy"><h3>{{ step.title }}</h3><p>{{ step.detail }}</p></div>
+          </li>
+        </ol>
       </section>
     </main>
-    <footer v-if="!demoOnly" class="entry-footer"><span>Have an account?</span><button class="text-link" type="button" @click="showLogin = !showLogin">{{ showLogin ? 'Hide sign in' : 'Sign in' }}</button><RouterLink to="/register/student">Student registration</RouterLink><RouterLink to="/register/company">Company registration</RouterLink></footer>
+    <footer v-if="!demoOnly" class="entry-footer">
+      <span>Have an account?</span>
+      <button class="text-link text-nowrap" type="button" @click="showLogin = !showLogin">{{ showLogin ? 'Hide sign in' : 'Sign in' }}</button>
+      <RouterLink to="/register/student">Student registration</RouterLink>
+      <RouterLink to="/register/company">Company registration</RouterLink>
+    </footer>
     <section v-if="showLogin" class="entry-signin" aria-label="Sign in"><BaseForm title="Sign in" subtitle="Use your existing portal account." :fields="fields" :model="loginData" :busy="busy" :error="loginError" button-text="Sign in" @submit="login" /></section>
   </div>
 </template>
+
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'

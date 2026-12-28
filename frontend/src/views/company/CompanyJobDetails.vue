@@ -1,43 +1,40 @@
 <template>
-    <div>
-        <div class="dashboard-page">
-
-            <header class="dashboard-heading">
-          <div><h1>Job post details</h1></div>
-          <RouterLink class="btn btn-outline-primary" to="/company/dashboard">Back to recruitment</RouterLink>
-        </header>
-        <p v-if="message" class="alert alert-success" role="status">{{ message }}</p>
-        <p v-if="actionError" class="alert alert-danger" role="alert">{{ actionError }}</p>
-        <div v-if="loading" class="view-state" role="status">Loading job post details.</div>
-        <div v-else-if="loadError" class="view-state" role="alert">
-          <p>{{ loadError }}</p>
-          <button class="btn btn-outline-primary" @click="load">Try again</button>
-        </div>
-        <div v-else>
-                <DetailsCard title="Job Post Details" :fields="fields" :actions="actions"/>
-            </div>
-
-        </div>
-    
-        <div v-if="!loading && !loadError" class="dashboard-section">
-
-            <div v-if="applications.length">
-                <DataTable title="Applications" :columns="columns" :rows="applications">
-                    <template #action="{ row }">
-                        <button class="btn btn-sm btn-outline-primary" @click="viewApplication(row)">
-                            <i class="bi bi-eye me-1"></i>
-                            View
-                        </button>
-                    </template>
-                </DataTable>
-            </div>
-
-            <div v-else class="text-muted">
-                No applications found.    
-            </div>
-
-        </div>
+  <div class="dashboard-page company-job-detail">
+    <header class="dashboard-heading">
+      <div>
+        <h1>{{ job_post.title || 'Job post details' }}</h1>
+        <p v-if="job_post.title" class="dashboard-intro">Job post details</p>
+      </div>
+      <RouterLink class="btn btn-outline-primary" to="/company/dashboard">Back to recruitment</RouterLink>
+    </header>
+    <p v-if="message" class="alert alert-success" role="status">{{ message }}</p>
+    <p v-if="actionError" class="alert alert-danger" role="alert">{{ actionError }}</p>
+    <div v-if="loading" class="view-state" role="status">Loading job post details.</div>
+    <div v-else-if="loadError" class="view-state" role="alert">
+      <p>{{ loadError }}</p>
+      <button class="btn btn-outline-primary" @click="load">Try again</button>
     </div>
+    <div v-else class="job-detail-content">
+      <DetailsCard title="Job Post Details" :fields="fields" :actions="actions">
+        <template #active_status="{ field }"><span class="status-badge" :class="job_post.active_status ? 'status-active' : 'status-closed'">{{ field.value }}</span></template>
+        <template #approval_status="{ field }"><span class="status-badge" :class="`status-${String(field.value || '').toLowerCase()}`">{{ field.value }}</span></template>
+      </DetailsCard>
+      <section class="dashboard-section">
+        <header class="section-heading"><div><h2>Applications</h2><p>{{ applications.length }} candidates for this role</p></div></header>
+        <div v-if="applications.length">
+          <DataTable title="Applications" :columns="columns" :rows="applications">
+            <template #action="{ row }">
+              <button class="btn btn-sm btn-outline-primary" @click="viewApplication(row)">
+                <i class="bi bi-eye me-1" aria-hidden="true"></i>
+                View
+              </button>
+            </template>
+          </DataTable>
+        </div>
+        <div v-else class="view-state">No applications found.</div>
+      </section>
+    </div>
+  </div>
 </template>
 
 <script setup>
@@ -124,3 +121,7 @@ onMounted(load);
 
     
 </script>
+<style scoped>
+.job-detail-content { display: grid; gap: var(--space-lg); }
+h1 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+</style>

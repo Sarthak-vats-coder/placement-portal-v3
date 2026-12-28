@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: placement-portal-v3
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: PRODUCTION
+        value: "1"
+      - key: DEMO_ONLY
+        value: "1"
+      - key: DEMO_ENABLED
+        value: "1"

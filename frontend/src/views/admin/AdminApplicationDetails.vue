@@ -1,6 +1,6 @@
 <template>
   <div>
-      <div class="dashboard-page">
+      <div class="dashboard-page admin-detail">
 
         <header class="dashboard-heading">
           <div><h1>Application details</h1></div>
@@ -13,25 +13,10 @@
           <p>{{ loadError }}</p>
           <button class="btn btn-outline-primary" @click="fetchApplicationDetails">Try again</button>
         </div>
-        <div v-else>
-            
+        <div v-else class="admin-record-stack admin-application-dossier">
 
-            <DetailsCard title="Job Post " :fields="jobFields" />
 
-            <DetailsCard title="Student " :fields="studentFields" >
-            <template #resume>
-                <span v-if="student.resume">
-                    <a href="#"  @click.prevent="viewResume" >View Resume</a>
-                </span>
-                <span v-else>
-                </span>
-            </template>
-            </DetailsCard>
-
-            <DetailsCard title="Company" :fields="companyFields"/>
-            
-
-            <DetailsCard title="Application Details" :fields="applicationFields" >
+            <DetailsCard class="dossier-overview" title="Application Details" :fields="applicationFields" >
                 <template #offer_letter>
                 <span v-if="placement?.offer_letter">
                     <a href="#"  @click.prevent="viewOfferLetter" >View Offer Letter</a>
@@ -48,7 +33,24 @@
                 </template>
             </DetailsCard>
 
-            <DetailsCard v-if="placement" title="Placement " :fields="placementFields" >
+            <DetailsCard class="dossier-wide" title="Job Post " :fields="jobFields" />
+
+            <DetailsCard title="Student " :fields="studentFields" >
+            <template #resume>
+                <span v-if="student.resume">
+                    <a href="#"  @click.prevent="viewResume" >View Resume</a>
+                </span>
+                <span v-else>
+                </span>
+            </template>
+            </DetailsCard>
+
+            <DetailsCard title="Company" :fields="companyFields"/>
+
+
+
+
+            <DetailsCard v-if="placement" class="dossier-wide" title="Placement " :fields="placementFields" >
                 <template #offer_letter>
                 <span v-if="placement?.offer_letter">
                     <a href="#"  @click.prevent="viewOfferLetter" >View Offer Letter</a>
@@ -58,12 +60,13 @@
                 </template>
             </DetailsCard>
         </div>
-    
+
       </div>
   </div>
 </template>
 
 <script setup>
+import "./admin-records.css"
 
   import {useRoute} from "vue-router";
   import { ref, onMounted, computed } from 'vue';
@@ -155,7 +158,7 @@ const job_post = ref({});
         job_post.value = Response.data.job_post;
         placement.value = Response.data.placement;
     }
-    catch (error) {loadError.value = error.response?.data?.message || "Unable to load application details.";} 
+    catch (error) {loadError.value = error.response?.data?.message || "Unable to load application details.";}
     finally {loading.value = false;}
   };
 
@@ -179,6 +182,6 @@ const job_post = ref({});
       actionError.value = err.response?.data?.message || "Unable to complete the request.";
     }
   }
-  
+
 onMounted(async () => {await fetchApplicationDetails();});
 </script>

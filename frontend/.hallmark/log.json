@@ -1,6 +1,33 @@
 [
  {
   "shape": "app screen",
+  "theme": "console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "role selector",
+  "nav": "workspace rail and mobile disclosure",
+  "footer": "account actions",
+  "imagery": "live recruitment records",
+  "photos": [],
+  "entry": "three role choices and recruitment ledger",
+  "fingerprint": "placement-portal-console-graphite",
+  "sections": [
+   "Demo entry",
+   "Administrator approval ledger",
+   "Student application workbench",
+   "Recruiter hiring ledger"
+  ],
+  "signature": "recruitment lifecycle and API-measured data",
+  "waived": [
+   "39b role selection descriptions"
+  ],
+  "prompt": "Campus recruitment management workspaces with interactive role selection, hiring pipeline and application records",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "date": "2026-12-27"
+ },
+ {
+  "shape": "app screen",
   "theme": "coral",
   "axes": "light/grotesk-sans/warm",
   "hero": "role selector",

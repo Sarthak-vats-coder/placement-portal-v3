@@ -21,7 +21,7 @@
     </div>
 
     <template v-else>
-      <div class="filter-bar">
+      <div class="filter-bar candidate-filter">
         <label>
           <span>Filter by status</span>
           <select v-model="statusFilter" class="form-select">
@@ -29,7 +29,7 @@
             <option v-for="(label, status) in statusLabels" :key="status" :value="status">{{ label }}</option>
           </select>
         </label>
-        <p role="status">{{ filteredApplications.length }} results</p>
+        <p class="candidate-result-count" role="status"><strong>{{ filteredApplications.length }}</strong> results</p>
       </div>
 
       <DataTable title="Applications" :columns="columns" :rows="filteredApplications">
@@ -136,3 +136,10 @@ async function exportCSV() {
 
 onMounted(load)
 </script>
+
+<style scoped>
+.candidate-filter { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.candidate-filter label { display: grid; gap: var(--space-xs); width: min(100%, 260px); color: var(--color-muted); font-size: var(--text-sm); }
+.candidate-result-count { margin: 0; color: var(--color-muted); font-size: var(--text-sm); }
+.candidate-result-count strong { color: var(--color-cool); font-family: var(--font-outlier); font-variant-numeric: tabular-nums; font-size: 1.35rem; font-weight: 400; margin-right: var(--space-2xs); }
+</style>

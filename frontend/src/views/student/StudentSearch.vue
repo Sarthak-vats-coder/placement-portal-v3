@@ -7,12 +7,12 @@
       </div>
       <RouterLink class="btn btn-outline-primary" to="/student/jobs">Browse all jobs</RouterLink>
     </header>
-    <form class="filter-bar" @submit.prevent="search">
+    <form class="filter-bar search-workspace" @submit.prevent="search">
       <label>
         <span>Search jobs</span>
         <input v-model.trim="query" type="search" class="form-control" placeholder="Job title, company or skill" required>
       </label>
-      <button class="btn btn-primary" type="submit" :disabled="loading || !query">Search</button>
+      <button class="btn btn-primary text-nowrap" type="submit" :disabled="loading || !query">Search</button>
     </form>
     <div v-if="loading" class="view-state" role="status">Searching jobs.</div>
     <div v-else-if="error" class="view-state" role="alert">{{ error }}</div>
@@ -56,3 +56,9 @@ async function search() {
   }
 }
 </script>
+
+<style scoped>
+.search-workspace { display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--space-md); padding:var(--space-lg); border:1px solid var(--color-rule); background:var(--color-paper-2); border-radius:var(--radius-card); }
+.search-workspace label { flex:1; min-width:min(100%,16rem); }
+.search-workspace label span { display:block; margin-bottom:var(--space-xs); }
+</style>

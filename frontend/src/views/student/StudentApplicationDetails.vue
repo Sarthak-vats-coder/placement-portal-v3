@@ -13,18 +13,20 @@
           <p>{{ loadError }}</p>
           <button class="btn btn-outline-primary" @click="fetchApplicationDetails">Try again</button>
         </div>
-        <div v-else>
-          <DetailsCard title="Application Details" :fields="fields" >
+        <div v-else class="application-record">
+          <header class="application-record-heading"><div><p>{{ application.company_name }}</p><h2>{{ application.job_title }}</h2><span>{{ application.job_position }}</span></div><span v-if="application.status" class="status-badge" :class="`status-${application.status.toLowerCase()}`">{{ formatStatus(application.status) }}</span></header>
+<DetailsCard title="Application Details" :fields="fields" >
+<template #status><span v-if="application.status" class="status-badge" :class="`status-${application.status.toLowerCase()}`">{{ formatStatus(application.status) }}</span></template>
             <template #offer_letter>
               <span v-if="application.offer_letter">
-                <a href="#"  @click.prevent="viewOfferLetter" >View Offer Letter</a>
+                <a href="#"  @click.prevent="viewOfferLetter" class="btn btn-outline-primary btn-sm">View Offer Letter</a>
               </span>
               <span v-else>
               </span>
             </template>
             <template #meeting_link>
               <span v-if="meetingLink">
-                <a :href="meetingLink" target="_blank" rel="noopener noreferrer">Join Meeting</a>
+                <a :href="meetingLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Join Meeting</a>
               </span>
               <span v-else>
               </span>
@@ -68,6 +70,7 @@
   )
 
   const application = ref({});
+  const formatStatus = status => status.toLowerCase().replaceAll("_", " ").replace(/^./, char => char.toUpperCase());
   const meetingLink = computed(() => {
     try {
       const url = new URL(application.value.meeting_link);
@@ -98,3 +101,11 @@
   
   onMounted(async () => {await fetchApplicationDetails();});
 </script>
+<style scoped>
+.application-record { display:grid; gap:var(--space-lg); }
+.application-record-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md); border-block:1px solid var(--color-rule); border-inline-start:2px solid var(--color-accent); padding:var(--space-lg); background:var(--color-paper-2); }
+.application-record-heading div { min-width:0; }
+.application-record-heading p { color:var(--color-muted); font-size:var(--text-sm); margin:0 0 var(--space-xs); }
+.application-record-heading h2 { font-size:clamp(1.35rem,2.5vw,2.25rem); font-weight:500; color:var(--color-ink); margin:0 0 var(--space-xs); overflow-wrap:break-word; min-width:0; text-wrap:balance; }
+.application-record-heading span { color:var(--color-ink-2); }
+</style>

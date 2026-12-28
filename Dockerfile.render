@@ -1,0 +1,23 @@
+FROM node:24-alpine AS frontend-build
+WORKDIR /build
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+ENV VITE_API_URL=/api
+RUN npm run build
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PRODUCTION=1 DEMO_ENABLED=1 DEMO_ONLY=1 \
+    DATABASE_URL=sqlite:////app/instance/preview.db DEMO_MAX_SESSIONS=30 DEMO_MAX_BODY_MB=8 \
+    DEMO_SESSION_MINUTES=120 REDIS_URL=redis://127.0.0.1:6379/0 PORT=10000
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends redis-server && rm -rf /var/lib/apt/lists/*
+COPY backend/requirement.txt ./
+RUN pip install --no-cache-dir -r requirement.txt gunicorn==27.0.1
+COPY backend/ ./
+COPY --from=frontend-build /build/dist /app/frontend-dist
+RUN groupadd --gid 10001 portal && useradd --uid 10001 --gid portal --no-create-home portal \
+    && mkdir -p instance uploads && chown -R portal:portal /app
+USER portal
+EXPOSE 10000
+CMD ["sh", "-c", "redis-server --bind 127.0.0.1 --port 6379 --save '' --appendonly no --maxmemory 16mb --maxmemory-policy allkeys-lru --daemonize yes --logfile /app/instance/redis.log && alembic upgrade head && exec gunicorn --bind 0.0.0.0:${PORT:-10000} --workers 1 --threads 4 --timeout 60 --access-logfile - preview:application"]

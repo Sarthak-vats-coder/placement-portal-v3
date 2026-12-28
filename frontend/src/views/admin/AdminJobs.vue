@@ -1,5 +1,5 @@
 <template>
-  <div class="dashboard-page">
+  <div class="dashboard-page admin-records">
     <header class="dashboard-heading">
       <div>
         <h1>Job posts</h1>
@@ -13,7 +13,7 @@
       <p>{{ loadError }}</p>
       <button class="btn btn-outline-primary" @click="load">Try again</button>
     </div>
-    <DataTable v-else title="Job posts" :columns="columns" :rows="jobs">
+    <DataTable v-else class="admin-register" title="Job posts" :columns="columns" :rows="jobs">
       <template #active_status="{ row }">
           <span class="badge" :class="row.active_status ? 'bg-success' : 'bg-secondary'">{{ row.active_status ? 'Active' : 'Closed' }}</span>
         </template>
@@ -28,6 +28,7 @@
 </template>
 
 <script setup>
+import "./admin-records.css"
 import { onMounted, ref } from 'vue'
 import api from '../../services/api'
 import DataTable from '../../components/DataTable.vue'
