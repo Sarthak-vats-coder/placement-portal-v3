@@ -101,6 +101,19 @@ class DemoIntegrationTests(unittest.TestCase):
     def headers(identity):
         return {"Authorization": f"Bearer {identity['access_token']}"}
 
+    def test_each_role_is_denied_other_dashboards(self):
+        dashboards = {
+            "ADMIN": "/admin/dashboard",
+            "COMPANY": "/company/dashboard",
+            "STUDENT": "/student/dashboard",
+        }
+        for role in dashboards:
+            headers = self.headers(self.login(role))
+            for owner, path in dashboards.items():
+                if owner != role:
+                    with self.subTest(role=role, path=path):
+                        self.assertEqual(self.client.get(path, headers=headers).status_code, 403)
+
     def test_preview_is_seeded_and_uses_real_api(self):
         admin = self.login("ADMIN")
         dashboard = self.client.get("/admin/dashboard", headers=self.headers(admin))
